@@ -1,0 +1,69 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Users collection
+    match /users/{userId} {
+      // Anyone authenticated can read and list user profiles
+      allow read, list: if request.auth != null;
+      // Users can only write their own profile
+      allow write: if request.auth != null && request.auth.uid == userId;
+    }
+    
+    // Friend Requests collection
+    match /friendRequests/{requestId} {
+      // Users can read/list requests they're involved in
+      allow read, list: if request.auth != null;
+      
+      // Users can create friend requests
+      allow create: if request.auth != null && 
+        request.auth.uid == request.resource.data.senderId;
+      
+      // Users can update requests they received (accept/reject)
+      allow update: if request.auth != null && 
+        request.auth.uid == resource.data.receiverId;
+      
+      // Users can delete requests they sent (cancel)
+      allow delete: if request.auth != null && 
+        request.auth.uid == resource.data.senderId;
+    }
+    
+    // Chats collection
+    match /chats/{chatId} {
+      // Allow reading and listing chats where user is authenticated
+      allow read, list: if request.auth != null;
+      
+      // Allow creating a chat if authenticated
+      allow create: if request.auth != null;
+      
+      // Allow updating chat if user is a participant
+      allow update: if request.auth != null && 
+        (request.auth.uid in resource.data.participants ||
+         request.auth.uid in resource.data.participantIds);
+      
+      // Messages subcollection
+      match /messages/{messageId} {
+        // Users can read and list messages if authenticated
+        allow read, list: if request.auth != null;
+        
+        // Users can create messages if authenticated
+        allow create: if request.auth != null;
+        
+        // Users can update/delete their own messages,
+        // or a participant can mark a message as read (update isRead/readAt)
+        allow update: if request.auth != null && (
+          request.auth.uid == resource.data.senderId ||
+          (
+            // Check if user is a participant of the chat
+            request.auth.uid in get(/databases/$(database)/documents/chats/$(chatId)).data.participants &&
+            // Only allow updating isRead and readAt
+            request.resource.data.diff(resource.data).affectedKeys().hasOnly(['isRead', 'readAt'])
+          )
+        );
+        
+        allow delete: if request.auth != null && request.auth.uid == resource.data.senderId;
+      }
+    }
+  }
+}

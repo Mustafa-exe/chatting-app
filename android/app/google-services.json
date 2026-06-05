@@ -1,0 +1,68 @@
+{
+  "project_info": {
+    "project_number": "250546914916",
+    "project_id": "chattingapp-fbb0e",
+    "storage_bucket": "chattingapp-fbb0e.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:250546914916:android:bd06996db4be2ed442c171",
+        "android_client_info": {
+          "package_name": "com.example.better_whatsapp"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "250546914916-6m8dr4lq6f12ah6p8795iivsfcr7ti9k.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD0MYmrc-atjeI2VB-pW6NycFbHq08roD8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "250546914916-6m8dr4lq6f12ah6p8795iivsfcr7ti9k.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:250546914916:android:ddd7d2dca9cf7f3242c171",
+        "android_client_info": {
+          "package_name": "google.com"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "250546914916-6m8dr4lq6f12ah6p8795iivsfcr7ti9k.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD0MYmrc-atjeI2VB-pW6NycFbHq08roD8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "250546914916-6m8dr4lq6f12ah6p8795iivsfcr7ti9k.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
